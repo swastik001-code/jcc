@@ -1,0 +1,225 @@
+/* === JCC Design System === */
+
+/* CSS Reset */
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  /* Semantic colors */
+  --color-background: #05070A;
+  --color-surface: #0A0D12;
+  --color-surface-secondary: #0F1318;
+  --color-text-primary: #FFFFFF;
+  --color-text-secondary: rgba(255, 255, 255, 0.82);
+  --color-text-muted: rgba(255, 255, 255, 0.68);
+  --color-accent: #66E8FF;
+  --color-accent-secondary: #4A90FF;
+  --color-accent-soft: rgba(102, 232, 255, 0.16);
+  --color-accent-glow: rgba(102, 232, 255, 0.72);
+  --color-border: rgba(255, 255, 255, 0.12);
+  --color-border-strong: rgba(255, 255, 255, 0.22);
+  --color-overlay: rgba(5, 7, 10, 0.56);
+  --color-overlay-strong: rgba(5, 7, 10, 0.86);
+  --color-overlay-soft: rgba(5, 7, 10, 0.34);
+  --color-surface-glass: rgba(15, 19, 24, 0.88);
+  --color-surface-glass-hover: rgba(10, 13, 18, 0.96);
+  --color-grid-line: rgba(120, 190, 255, 0.06);
+  --color-halo-border: rgba(102, 232, 255, 0.12);
+  --color-halo-glow: rgba(44, 153, 255, 0.08);
+  --color-halo-inset: rgba(44, 153, 255, 0.04);
+
+  /* Backwards-compatible aliases */
+  --color-bg: var(--color-background);
+  --color-bg-elevated: var(--color-surface);
+  --color-bg-surface: var(--color-surface-secondary);
+  --color-primary: var(--color-accent);
+  --color-secondary: var(--color-accent-secondary);
+  --color-accent-tertiary: #8B5CF6;
+  --color-text: var(--color-text-primary);
+  --color-text-tertiary: var(--color-text-muted);
+  --color-border-hover: var(--color-border-strong);
+
+  /* Typography */
+  --font-primary: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-display: 'Space Grotesk', 'Inter', sans-serif;
+  --font-mono: 'JetBrains Mono', 'SF Mono', 'Fira Code', monospace;
+
+  /* Font Sizes */
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.25rem;
+  --text-2xl: 1.5rem;
+  --text-3xl: 2rem;
+  --text-4xl: 2.5rem;
+  --text-5xl: 3.5rem;
+  --text-6xl: 4.5rem;
+
+  /* Spacing */
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2rem;
+  --space-2xl: 3rem;
+  --space-3xl: 4rem;
+  --space-4xl: 6rem;
+  --space-5xl: 8rem;
+
+  /* Layout */
+  --container-max: 1200px;
+  --container-padding: 2rem;
+  --nav-height: 72px;
+
+  /* Effects */
+  --transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-base: 250ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-slow: 400ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-cinematic: 800ms cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* Gradients */
+  --gradient-primary: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+  --gradient-text: linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 50%, var(--color-accent-tertiary) 100%);
+  --gradient-glow: radial-gradient(ellipse at center, var(--color-accent-soft) 0%, transparent 70%);
+  --gradient-copy-scrim: radial-gradient(ellipse at center, var(--color-overlay-strong) 0%, var(--color-overlay) 52%, transparent 100%);
+  --shadow-accent: 0 12px 34px rgba(102, 232, 255, 0.22);
+  --shadow-button: 0 8px 28px rgba(74, 144, 255, 0.18);
+  --shadow-button-hover: 0 8px 24px rgba(102, 232, 255, 0.1);
+
+  /* Z-indices */
+  --z-canvas: 0;
+  --z-content: 10;
+  --z-navbar: 100;
+  --z-modal: 200;
+  --z-loader: 300;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: auto;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: var(--font-primary);
+  color: var(--color-text-primary);
+  background-color: var(--color-background);
+  overflow-x: hidden;
+  line-height: 1.6;
+  overscroll-behavior-x: none;
+}
+
+#root {
+  min-height: 100vh;
+  position: relative;
+}
+
+/* Typography defaults */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+a {
+  color: var(--color-primary);
+  text-decoration: none;
+  transition: color var(--transition-fast);
+}
+
+a:hover {
+  color: var(--color-secondary);
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  background: none;
+  color: inherit;
+}
+
+ul, ol {
+  list-style: none;
+}
+
+/* Utility classes */
+.gradient-text {
+  background: var(--gradient-text);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.container {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0 var(--container-padding);
+}
+
+/* Selection */
+::selection {
+  background: var(--color-accent-soft);
+  color: var(--color-text-primary);
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-background);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-border-strong);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-accent-secondary);
+}
+
+/* Canvas container */
+.canvas-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: var(--z-canvas);
+  pointer-events: none;
+}
+
+.canvas-container canvas {
+  display: block;
+}
+
+/* Page wrapper */
+.page {
+  position: relative;
+  z-index: var(--z-content);
+  min-height: 100vh;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  :root {
+    --container-padding: 1.25rem;
+    --nav-height: 64px;
+    --text-5xl: 2.5rem;
+    --text-6xl: 3rem;
+  }
+}
